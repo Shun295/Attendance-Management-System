@@ -1,0 +1,23 @@
+{
+  "development": {
+    "username": "root",
+    "password": "Shun19004mathi@",
+    "database": "attendance_db",
+    "host": "127.0.0.1",
+    "dialect": "mysql"
+  },
+  "test": {
+    "username": "root",
+    "password": "Shun19004mathi@",
+    "database": "attendance_db",
+    "host": "127.0.0.1",
+    "dialect": "mysql"
+  },
+  "production": {
+    "username": "root",
+    "password": "Shun19004mathi@",
+    "database": "attendance_db",
+    "host": "127.0.0.1",
+    "dialect": "mysql"
+  }
+}

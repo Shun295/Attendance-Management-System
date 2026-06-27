@@ -1,0 +1,19 @@
+# Node modules
+**/node_modules
+
+# Build folders
+**/dist
+
+# Environment files
+**/.env
+**/.env.docker
+
+# Logs
+npm-debug.log*
+
+# VS Code
+.vscode
+
+# OS
+.DS_Store
+Thumbs.db
