@@ -10,8 +10,7 @@ import EmployeeList from "./pages/employees/EmployeeList";
 import AddEmployee from "./pages/employees/AddEmployee";
 import EditEmployee from "./pages/employees/EditEmployee";
 
-import AttendanceList from "./pages/attendance/AttendanceList";
-import MarkAttendance from "./pages/attendance/MarkAttendance";
+import AttendanceDashboard from "./pages/attendance/AttendanceDashboard";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 function App() {
@@ -79,22 +78,9 @@ function App() {
         />
 
         <Route
-          path="/attendance"
-          element={
-            <ProtectedRoute>
-              <AttendanceList />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/mark-attendance"
-          element={
-            <ProtectedRoute>
-              <MarkAttendance />
-            </ProtectedRoute>
-          }
-        />
+    path="/attendance"
+    element={<AttendanceDashboard />}
+/>
 
       </Routes>
 

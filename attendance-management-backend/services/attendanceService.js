@@ -1,7 +1,9 @@
 const { Op } = require("sequelize");
 const Attendance = require("../models/Attendance");
 const Employee = require("../models/Employee");
+const Department = require("../models/Department");
 const exportToCSV = require("../utils/csvExporter");
+
 const markAttendance = async (attendanceData) => {
 
     const existingAttendance = await Attendance.findOne({
@@ -49,10 +51,17 @@ const getAllAttendance = async (
         where,
 
         include: [
+    {
+        model: Employee,
+
+        include: [
             {
-                model: Employee
+                model: Department,
+                attributes: ["id", "departmentName"]
             }
-        ],
+        ]
+    }
+],
 
         limit: parseInt(size),
         offset: parseInt(offset),
@@ -107,11 +116,278 @@ const exportAttendance = async () => {
     return exportToCSV(attendance);
 
 };
+
+const getAttendanceSummary = async () => {
+
+    const today = new Date().toISOString().split("T")[0];
+
+    const presentToday = await Attendance.count({
+        where: {
+            attendanceDate: today,
+            attendanceStatus: "PRESENT"
+        }
+    });
+
+    const absentToday = await Attendance.count({
+        where: {
+            attendanceDate: today,
+            attendanceStatus: "ABSENT"
+        }
+    });
+
+    const halfDay = await Attendance.count({
+        where: {
+            attendanceDate: today,
+            attendanceStatus: "HALF_DAY"
+        }
+    });
+
+    const totalAttendance = await Attendance.count({
+        where: {
+            attendanceDate: today
+        }
+    });
+
+    return {
+        totalAttendance,
+        presentToday,
+        absentToday,
+        halfDay
+    };
+};
+
+const getEmployeeAttendanceHistory = async (employeeId) => {
+
+    return await Attendance.findAll({
+
+        where: {
+            employeeId
+        },
+
+        include: [Employee],
+
+        order: [
+            ["attendanceDate", "DESC"]
+        ]
+
+    });
+
+};
+
+const getAttendanceDashboard = async (
+
+    page = 1,
+
+    size = 10,
+
+    search = "",
+
+    departmentId,
+
+    status,
+
+    date
+
+) => {
+
+    const { Op } = require("sequelize");
+
+    const employeeWhere = {};
+
+    const attendanceWhere = {};
+
+    if (search) {
+
+        employeeWhere.name = {
+
+            [Op.like]: `%${search}%`
+
+        };
+
+    }
+
+    if (departmentId) {
+
+        employeeWhere.departmentId =
+            departmentId;
+
+    }
+
+    if (status) {
+
+        attendanceWhere.attendanceStatus =
+            status;
+
+    }
+
+    if (date) {
+
+        attendanceWhere.attendanceDate =
+            date;
+
+    }
+
+    const offset =
+        (page - 1) * size;
+
+    const { rows, count } =
+        await Attendance.findAndCountAll({
+
+            where: attendanceWhere,
+
+            include: [
+
+                {
+
+                    model: Employee,
+
+                    where: employeeWhere,
+
+                    include: [
+
+                        {
+
+                            model: Department,
+
+                            attributes: [
+
+                                "id",
+
+                                "departmentName"
+
+                            ]
+
+                        }
+
+                    ]
+
+                }
+
+            ],
+
+            limit: Number(size),
+
+            offset: Number(offset),
+
+            order: [
+
+                ["attendanceDate", "DESC"]
+
+            ]
+
+        });
+
+    const today =
+        new Date().toISOString().split("T")[0];
+
+    const totalAttendance =
+        await Attendance.count();
+
+    const presentToday =
+        await Attendance.count({
+
+            where: {
+
+                attendanceDate: today,
+
+                attendanceStatus: "PRESENT"
+
+            }
+
+        });
+
+    const absentToday =
+        await Attendance.count({
+
+            where: {
+
+                attendanceDate: today,
+
+                attendanceStatus: "ABSENT"
+
+            }
+
+        });
+
+    const halfDay =
+        await Attendance.count({
+
+            where: {
+
+                attendanceDate: today,
+
+                attendanceStatus: "HALF_DAY"
+
+            }
+
+        });
+
+    const attendancePercentage =
+        totalAttendance === 0
+
+            ? 0
+
+            : (
+
+                (presentToday /
+
+                    totalAttendance) *
+
+                100
+
+            ).toFixed(1);
+
+    return {
+
+        summary: {
+
+            totalAttendance,
+
+            presentToday,
+
+            absentToday,
+
+            halfDay,
+
+            attendancePercentage
+
+        },
+
+        attendance: rows,
+
+        pagination: {
+
+            totalRecords: count,
+
+            totalPages:
+                Math.ceil(count / size),
+
+            currentPage:
+                Number(page)
+
+        }
+
+    };
+
+};
 module.exports = {
+
     markAttendance,
+
     getAttendanceById,
+
     getAllAttendance,
+
     updateAttendance,
+
     deleteAttendance,
-    exportAttendance
+
+    exportAttendance,
+
+    getAttendanceSummary,
+
+    getEmployeeAttendanceHistory,
+
+    getAttendanceDashboard
+
 };

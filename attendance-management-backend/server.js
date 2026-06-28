@@ -13,7 +13,7 @@ const PORT = process.env.PORT || 5000;
 const connectDB = async (retries = 10) => {
   while (retries > 0) {
     try {
-      await sequelize.sync({ alter: true });
+      await sequelize.sync();
 
       console.log("✅ Database Connected Successfully");
       console.log("✅ Tables Created Successfully");

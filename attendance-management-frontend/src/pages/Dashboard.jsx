@@ -81,8 +81,13 @@ function Dashboard() {
     <div className="card-body">
 
         <DepartmentChart
-            data={dashboard.departmentWiseCount || []}
-        />
+  data={
+    (dashboard.departmentWiseCount || []).map((item) => ({
+      departmentName: item.Department?.departmentName,
+      employeeCount: item.employeeCount,
+    }))
+  }
+/>
 
     </div>
 

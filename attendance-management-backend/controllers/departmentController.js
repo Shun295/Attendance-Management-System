@@ -1,19 +1,26 @@
 const departmentService = require("../services/departmentService");
 
+const {
+  successResponse,
+  errorResponse,
+} = require("../utils/apiResponse");
+
 const createDepartment = async (req, res) => {
   try {
     const department = await departmentService.createDepartment(req.body);
 
-    res.status(201).json({
-      success: true,
-      message: "Department created successfully",
-      data: department,
-    });
+    return successResponse(
+      res,
+      "Department created successfully",
+      department,
+      201
+    );
   } catch (error) {
-    res.status(400).json({
-      success: false,
-      message: error.message,
-    });
+    return errorResponse(
+      res,
+      error.message,
+      400
+    );
   }
 };
 
@@ -21,15 +28,17 @@ const getAllDepartments = async (req, res) => {
   try {
     const departments = await departmentService.getAllDepartments();
 
-    res.status(200).json({
-      success: true,
-      data: departments,
-    });
+    return successResponse(
+      res,
+      "Departments retrieved successfully",
+      departments
+    );
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    return errorResponse(
+      res,
+      error.message,
+      500
+    );
   }
 };
 
@@ -38,21 +47,24 @@ const getDepartmentById = async (req, res) => {
     const department = await departmentService.getDepartmentById(req.params.id);
 
     if (!department) {
-      return res.status(404).json({
-        success: false,
-        message: "Department not found",
-      });
+      return errorResponse(
+        res,
+        "Department not found",
+        404
+      );
     }
 
-    res.status(200).json({
-      success: true,
-      data: department,
-    });
+    return successResponse(
+      res,
+      "Department retrieved successfully",
+      department
+    );
   } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message,
-    });
+    return errorResponse(
+      res,
+      error.message,
+      500
+    );
   }
 };
 
@@ -63,16 +75,17 @@ const updateDepartment = async (req, res) => {
       req.body
     );
 
-    res.status(200).json({
-      success: true,
-      message: "Department updated successfully",
-      data: department,
-    });
+    return successResponse(
+      res,
+      "Department updated successfully",
+      department
+    );
   } catch (error) {
-    res.status(404).json({
-      success: false,
-      message: error.message,
-    });
+    return errorResponse(
+      res,
+      error.message,
+      404
+    );
   }
 };
 
@@ -80,15 +93,16 @@ const deleteDepartment = async (req, res) => {
   try {
     await departmentService.deleteDepartment(req.params.id);
 
-    res.status(200).json({
-      success: true,
-      message: "Department deleted successfully",
-    });
+    return successResponse(
+      res,
+      "Department deleted successfully"
+    );
   } catch (error) {
-    res.status(404).json({
-      success: false,
-      message: error.message,
-    });
+    return errorResponse(
+      res,
+      error.message,
+      404
+    );
   }
 };
 

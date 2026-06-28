@@ -1,35 +1,27 @@
 const dashboardService = require("../services/dashboardService");
+const {
+  successResponse,
+  errorResponse,
+} = require("../utils/apiResponse");
 
 const getDashboard = async (req, res) => {
+  try {
+    const dashboard = await dashboardService.getDashboard();
 
-    try {
-
-        const dashboard = await dashboardService.getDashboard();
-
-        res.status(200).json({
-
-            success: true,
-
-            data: dashboard
-
-        });
-
-    } catch (error) {
-
-        res.status(500).json({
-
-            success: false,
-
-            message: error.message
-
-        });
-
-    }
-
+    return successResponse(
+      res,
+      "Dashboard Data Retrieved Successfully",
+      dashboard
+    );
+  } catch (error) {
+    return errorResponse(
+      res,
+      error.message,
+      500
+    );
+  }
 };
 
 module.exports = {
-
-    getDashboard
-
+  getDashboard,
 };

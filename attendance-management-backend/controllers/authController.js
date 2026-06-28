@@ -1,19 +1,28 @@
+// Bringing all functions from authService
 const authService = require("../services/authService");
+
+// Import common response utility
+const {
+  successResponse,
+  errorResponse,
+} = require("../utils/apiResponse");
 
 const registerAdmin = async (req, res) => {
   try {
     const user = await authService.registerAdmin(req.body);
 
-    res.status(201).json({
-      success: true,
-      message: "Admin Registered Successfully",
-      data: user,
-    });
+    return successResponse(
+      res,
+      "Admin Registered Successfully",
+      user,
+      201
+    );
   } catch (error) {
-    res.status(400).json({
-      success: false,
-      message: error.message,
-    });
+    return errorResponse(
+      res,
+      error.message,
+      400
+    );
   }
 };
 
@@ -21,16 +30,18 @@ const login = async (req, res) => {
   try {
     const response = await authService.login(req.body);
 
-    res.status(200).json({
-      success: true,
-      message: "Login Successful",
-      data: response,
-    });
+    return successResponse(
+      res,
+      "Login Successful",
+      response,
+      200
+    );
   } catch (error) {
-    res.status(401).json({
-      success: false,
-      message: error.message,
-    });
+    return errorResponse(
+      res,
+      error.message,
+      401
+    );
   }
 };
 

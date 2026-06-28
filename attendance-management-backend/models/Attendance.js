@@ -38,11 +38,12 @@ const Attendance = sequelize.define(
 );
 
 // Relationship
-
+//ONEToMany
 Employee.hasMany(Attendance, {
   foreignKey: "employeeId",
 });
 
+//ManyToOne
 Attendance.belongsTo(Employee, {
   foreignKey: "employeeId",
 });
