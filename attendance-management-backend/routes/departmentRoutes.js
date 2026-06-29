@@ -93,9 +93,19 @@ router.get("/:id", verifyToken, departmentController.getDepartmentById);
  *         required: true
  *         schema:
  *           type: integer
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               departmentName:
+ *                 type: string
+ *                 example: IT
  *     responses:
  *       200:
- *         description: Department updated
+ *         description: Department updated successfully
  */
 router.put(
   "/:id",

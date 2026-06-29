@@ -164,3 +164,59 @@ Swagger not loading
 Ensure the backend is running.
 Visit:
 http://localhost:5000/api-docs
+
+
+
+FOR DOCKER
+
+Prerequisites
+
+Before running the project, install the following:
+
+Docker Desktop
+Git
+
+
+Clone the Repository
+git clone <repository-url>
+
+Navigate to the project folder:
+
+cd project
+Run the Application
+Build and start all containers:
+
+docker-compose up --build
+
+or (newer Docker Compose command)
+
+docker compose up --build
+
+Application URLs
+
+Frontend
+
+http://localhost:3000
+
+Backend API
+
+http://localhost:5000
+
+Swagger Documentation
+
+http://localhost:5000/api-docs
+Login Credentials
+
+Use the default administrator account:
+
+Username : admin
+
+Password : Admin@123
+
+Stop the Application
+docker-compose down
+Rebuild Containers
+
+If changes are made to the project:
+
+docker-compose up --build

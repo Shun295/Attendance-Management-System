@@ -41,22 +41,21 @@ describe("Dashboard Controller", () => {
 
         expect(res.json).toHaveBeenCalledWith({
 
-            success: true,
+    success: true,
+    message: "Dashboard Data Retrieved Successfully",
 
-            data: {
+    data: {
 
-                totalEmployees: 10,
-                activeEmployees: 8,
-                presentToday: 6,
-                absentToday: 2,
-                departmentWiseCount: []
+        totalEmployees: 10,
+        activeEmployees: 8,
+        presentToday: 6,
+        absentToday: 2,
+        departmentWiseCount: []
 
-            }
+    }
 
-        });
-
+});
     });
-
     test("Dashboard Error", async () => {
 
         dashboardService.getDashboard.mockRejectedValue(

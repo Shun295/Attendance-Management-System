@@ -12,18 +12,28 @@ function MarkAttendanceModal({
   const [employees, setEmployees] = useState([]);
 
   const [formData, setFormData] = useState({
-    employeeId: "",
-    attendanceDate: new Date().toISOString().split("T")[0],
-    attendanceStatus: "PRESENT",
-    checkInTime: "",
-    checkOutTime: "",
-  });
+  employeeId: "",
+  attendanceDate: "",
+  attendanceStatus: "PRESENT",
+  checkInTime: "",
+  checkOutTime: "",
+});
 
   useEffect(() => {
-    if (show) {
-      loadEmployees();
-    }
-  }, [show]);
+  if (show) {
+
+    loadEmployees();
+
+    setFormData({
+      employeeId: "",
+      attendanceDate: new Date().toLocaleDateString("en-CA"),
+      attendanceStatus: "PRESENT",
+      checkInTime: "",
+      checkOutTime: "",
+    });
+
+  }
+}, [show]);
 
   const loadEmployees = async () => {
     try {
@@ -51,13 +61,7 @@ function MarkAttendanceModal({
 
       handleClose();
 
-      setFormData({
-        employeeId: "",
-        attendanceDate: new Date().toISOString().split("T")[0],
-        attendanceStatus: "PRESENT",
-        checkInTime: "",
-        checkOutTime: "",
-      });
+      
     } catch (error) {
       toast.error(
         error.response?.data?.message ||

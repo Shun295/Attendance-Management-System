@@ -1,6 +1,7 @@
 const attendanceController = require("../controllers/attendanceController");
 const attendanceService = require("../services/attendanceService");
 
+//changes every function in attendanceService into a fake function.
 jest.mock("../services/attendanceService");
 
 describe("Attendance Controller", () => {
@@ -10,12 +11,14 @@ describe("Attendance Controller", () => {
 
     beforeEach(() => {
 
+        //normally express gives req.body,params,query..this is fake express req
         req = {
             body: {},
             params: {},
             query: {}
         };
 
+        //fake express response
         res = {
             status: jest.fn().mockReturnThis(),
             json: jest.fn(),

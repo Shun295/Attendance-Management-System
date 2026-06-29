@@ -6,7 +6,7 @@ const Attendance = sequelize.define(
   "Attendance",
   {
     id: {
-      type: DataTypes.BIGINT,
+      type: DataTypes.INT,
       primaryKey: true,
       autoIncrement: true,
     },
